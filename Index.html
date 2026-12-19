@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Mirror Train – รถไฟกระจกบำบัด</title>
+<meta name="claude:search" content="เกมรถไฟวิ่งบนราง 3 เลน เก็บเหรียญและยกข้ามสิ่งกีดขวาง ออกแบบเพื่อฝึกแขนหรือขาด้วย Mirror Therapy สำหรับผู้ป่วยโรคหลอดเลือดสมอง (stroke) มีแผงเงากระจกแสดงข้างที่อ่อนแรง ธีมนีออนสีม่วงคล้ายเกม Subway Surfers ที่ฉายบนพื้น ชื่ออื่น: เกมกายภาพบำบัด, mirror therapy game, stroke rehab game">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f2fa;--fg:#231a33;--mut:#6a5f80;--pn:#fff;--bd:#ddd4ec;--ac:#7c3aed;--mr:#0f8f7e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141020;--fg:#efe9fb;--mut:#a99ec4;--pn:#201830;--bd:#362a4e;--ac:#b98cff;--mr:#3ee0c8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141020;--fg:#efe9fb;--mut:#a99ec4;--pn:#201830;--bd:#362a4e;--ac:#b98cff;--mr:#3ee0c8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Sarabun","Noto Sans Thai",system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:26px;line-height:1.2;margin:6px 0 2px}
+h2{font-size:19px;margin:0 0 8px}
+.mut{color:var(--mut);margin:0 0 14px;font-size:15px}
+.set{border-top:2px solid var(--bd);padding:10px 0}
+.set b{display:block;font-size:15px;color:var(--mut);font-weight:600}
+.seg{display:flex;gap:6px;margin-top:4px}
+.seg button{flex:1;min-height:48px;border:2px solid var(--bd);background:var(--pn);color:var(--fg);border-radius:10px;font:inherit;font-weight:600}
+.seg button.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.big{width:100%;min-height:58px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:700 20px inherit;font-family:inherit;margin:8px 0}
+.big:focus-visible,button:focus-visible{outline:3px solid var(--mr);outline-offset:2px}
+.hud{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:6px 2px}
+.cv{position:relative;border-radius:14px;overflow:hidden;background:#241c36}
+canvas{display:block;width:100%;height:auto}
+#end{position:absolute;inset:0;background:rgba(20,14,32,.9);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px}
+#end[hidden]{display:none}
+.mir{position:relative;height:118px;margin:10px 0;border:2px solid var(--mr);border-radius:14px;background:var(--pn);overflow:hidden}
+.mir:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:linear-gradient(90deg,var(--mr),transparent 40%,var(--mr));opacity:.7}
+.hand{position:absolute;left:50%;top:22px;font-size:46px;line-height:1;transition:transform .3s}
+.ghost{opacity:.5;filter:drop-shadow(0 0 8px var(--mr))}
+.lab{position:absolute;bottom:4px;font-size:13px;color:var(--mut);font-style:normal;width:50%;text-align:center}
+.mir canvas{display:none}.mir.cam{height:auto;padding-bottom:26px}.mir.cam .hand{display:none}.mir.cam canvas{display:block;width:70%;margin:0 auto}
+.camrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.camrow button{flex:1;min-height:48px;border:2px solid var(--mr);border-radius:10px;background:var(--pn);color:var(--fg);font:inherit;font-weight:600}.camrow button:disabled{opacity:.45}
+#cs{width:100%;font-size:14px;color:var(--mut);margin:0}
+.ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ctl button{min-height:84px;border:0;border-radius:14px;background:var(--pn);border:2px solid var(--ac);color:var(--fg);font:700 30px/1.1 inherit;font-family:inherit;touch-action:manipulation}
+.ctl button span{display:block;font-size:16px}
+.ctl button:active{background:var(--ac);color:#fff}
+#stop{margin-top:10px;width:100%;min-height:44px;border:2px solid var(--bd);border-radius:10px;background:none;color:var(--mut);font:inherit}
+section.t{margin-top:24px}
+ol{padding-left:22px;margin:0}
+li{margin-bottom:8px}
+.warn{border-left:5px solid #e0a100;padding:6px 12px;background:var(--pn);margin-top:18px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.hand{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Mirror Train รถไฟกระจกบำบัด</h1>
+<p class="mut">เกมฝึกแขน/ขาของผู้ป่วยโรคหลอดเลือดสมอง (Stroke) ด้วยหลัก Mirror Therapy ไม่มีแพ้ ไม่บีบเวลา</p>
+
+<div class="hud"><span id="hT">⏱ ตัวอย่าง</span><span id="hC">🪙 0</span><span id="hR">🔁 0 ครั้ง</span></div>
+<div class="cv"><canvas id="c" width="360" height="440"></canvas>
+<div id="end" hidden><div style="font-size:42px">🎉</div><b style="font-size:22px">จบเซสชัน</b><div id="sum"></div><button class="big" id="again">เล่นอีกครั้ง</button></div></div>
+
+<div class="mir" id="mir" aria-label="ภาพเงาในกระจก">
+<span class="hand" id="rh">✋</span><span class="hand ghost" id="gh">✋</span>
+<canvas id="cm" width="320" height="240"></canvas><i class="lab" id="ll" style="left:0"></i><i class="lab" id="lr" style="right:0"></i></div>
+<div class="camrow"><button id="cb">📷 เปิดกล้อง</button><button id="cal" disabled>🎯 ปรับเทียบ</button><p id="cs">เปิดกล้องเพื่อดูการขยับจริงและให้ภาพกระจกช่วยฝึก ภาพประมวลผลในเครื่อง ไม่ถูกบันทึกหรือส่งออก</p></div>
+<video id="vid" playsinline muted style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+
+<div class="ctl">
+<button id="bl" aria-label="เลื่อนซ้าย">◀<span>ซ้าย</span></button>
+<button id="bu" aria-label="ยก">▲<span>ยก</span></button>
+<button id="br" aria-label="เลื่อนขวา">▶<span>ขวา</span></button></div>
+
+<section class="t" id="setup">
+<h2>ตั้งค่า</h2>
+<div class="set"><b>ข้างที่อ่อนแรง</b><div class="seg" data-k="aff"><button data-v="L" class="on">ซ้าย</button><button data-v="R">ขวา</button></div></div>
+<div class="set"><b>ส่วนที่ฝึก</b><div class="seg" data-k="part"><button data-v="arm" class="on">แขน/มือ</button><button data-v="leg">ขา/เท้า</button></div></div>
+<div class="set"><b>ความเร็ว</b><div class="seg" data-k="spd"><button data-v="1.4" class="on">ช้า</button><button data-v="2.2">กลาง</button><button data-v="3.1">เร็ว</button></div></div>
+<div class="set"><b>เวลา</b><div class="seg" data-k="min"><button data-v="3">3 นาที</button><button data-v="5" class="on">5 นาที</button><button data-v="10">10 นาที</button></div></div>
+<button class="big" id="go">▶ เริ่มเล่น</button>
+<button id="stop">⏹ จบเกมก่อนเวลา</button>
+</section>
+
+<section class="t">
+<h2>ขั้นตอนการใช้งาน</h2>
+<ol>
+<li>นั่งหลังพิงเก้าอี้มั่นคง วางมือถือ/แท็บเล็ตตรงหน้าระดับสายตา (หรือต่อโปรเจกเตอร์ฉายบนพื้น/ผนัง)</li>
+<li>เลือกข้างที่อ่อนแรง ส่วนที่ฝึก ความเร็ว และเวลา เริ่มจากช้าและสั้นก่อน</li>
+<li>ใช้กล้อง (ไม่บังคับ): กดเปิดกล้อง วางมือข้างปกติไว้พักนอกภาพหรือด้านล่าง แล้วกดปรับเทียบและนั่งนิ่ง 3 วินาที จากนั้นเลื่อนมือซ้าย/กลาง/ขวาในครึ่งภาพข้างปกติเพื่อคุมรถไฟ ยกมือสูงเกินเส้นเหลืองเพื่อยก ส่วนอีกครึ่งภาพจะเป็นเงากระจกของข้างปกติ</li>
+<li>ขยับข้างปกติเพื่อกดปุ่ม ซ้าย / ขวา / ยก แล้วมองแผงกระจกสีเขียว เงาจะแสดงเหมือนข้างอ่อนแรงกำลังขยับตาม</li>
+<li>พยายามขยับข้างอ่อนแรงไปพร้อมกัน หรือจินตนาการว่ากำลังขยับ ไม่ต้องฝืน</li>
+<li>เลื่อนรถไฟเก็บเหรียญ กด ยก เพื่อข้ามแถบแดงขาว แขน: เอื้อมไปด้านข้าง / ยกมือ ขา: สไลด์เท้าไปข้างๆ / ยกปลายเท้าหรือเข่า</li>
+<li>เมื่อจบ ดูจำนวนครั้ง และแจ้งนักกายภาพบำบัดเพื่อปรับโปรแกรม</li>
+</ol>
+<div class="warn">⚠️ เกมนี้เป็นตัวช่วยฝึก ไม่ใช่การรักษาทดแทน ควรปรึกษาแพทย์หรือนักกายภาพบำบัดก่อนใช้ ให้มีผู้ดูแลอยู่ใกล้ในช่วงแรก และหยุดทันทีหากปวด เวียนศีรษะ หรือล้ามาก</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),cv=$('#c'),x=cv.getContext('2d'),W=360,H=440,hy=96,by=H-66,LW=112;
+const S={aff:'L',part:'arm',spd:1.4,min:5};
+let mode='demo',lane=1,jt=-1,obs=[],t0=0,last=0,spawn=.5,coins=0,reps=0,hit=0,off=0,msg='',msgT=0,auto=0,ac;
+function beep(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.12)}catch(e){}}
+function setMirror(){
+ const hs=S.aff==='L'?1:-1,p=lane-1,rx=hs*(70+p*36),lift=jt>=0?-20:0,ic=S.part==='arm'?'✋':'🦶';
+ $('#rh').textContent=$('#gh').textContent=ic;
+ $('#rh').style.transform=`translate(calc(-50% + ${rx}px),${lift}px) scale(${jt>=0?1.15:1})`;
+ $('#gh').style.transform=`translate(calc(-50% + ${-rx}px),${lift}px) scale(${jt>=0?-1.15:-1},${jt>=0?1.15:1})`;
+ const a='ข้างอ่อนแรง (เงาในกระจก)',b='ข้างปกติ (ขยับจริง)';
+ $('#ll').textContent=hs===1?a:b;$('#lr').textContent=hs===1?b:a;
+}
+function mv(d){if(mode==='end')return;const n=Math.max(0,Math.min(2,lane+d));if(n!==lane){lane=n;if(mode==='play')reps++}setMirror()}
+function up(){if(mode==='end'||jt>=0)return;jt=0;if(mode==='play')reps++;setMirror()}
+document.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(o=>o.classList.remove('on'));b.classList.add('on');S[g.dataset.k]=isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;setMirror()});
+const bind=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();f()});
+bind('#bl',()=>mv(-1));bind('#br',()=>mv(1));bind('#bu',up);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mv(-1);else if(e.key==='ArrowRight')mv(1);else if(e.key==='ArrowUp'||e.key===' '){e.preventDefault();up()}});
+function reset(){coins=reps=hit=0;obs=[];lane=1;jt=-1;spawn=.8;setMirror()}
+$('#go').onclick=()=>{reset();mode='play';t0=performance.now();$('#end').hidden=true;beep(440);scrollTo({top:0,behavior:'smooth'})};
+$('#stop').onclick=()=>{if(mode==='play')finish()};
+$('#again').onclick=()=>{reset();mode='demo';$('#end').hidden=true;$('#hT').textContent='⏱ ตัวอย่าง'};
+function finish(){
+ mode='end';const m=Math.floor((performance.now()-t0)/60000),s=Math.floor((performance.now()-t0)/1000)%60;
+ $('#sum').innerHTML=`ขยับได้ <b>${reps}</b> ครั้ง<br>เก็บเหรียญ <b>${coins}</b><br>ชนสิ่งกีดขวาง ${hit} ครั้ง<br>เวลา ${m} นาที ${s} วินาที<br><small>พักดื่มน้ำ แล้วแจ้งผลกับนักกายภาพบำบัด</small>`;
+ $('#end').hidden=false;beep(520);
+}
+function flash(t){msg=t;msgT=1}
+function tick(ts){
+ const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+ const sp=mode==='demo'?1.6:S.spd;
+ camStep(ts);
+ if(mode==='play'){const l=S.min*60-(ts-t0)/1000;$('#hT').textContent='⏱ '+Math.floor(l/60)+':'+String(Math.max(0,Math.floor(l%60))).padStart(2,'0');if(l<=0)finish()}
+ $('#hC').textContent='🪙 '+coins;$('#hR').textContent='🔁 '+reps+' ครั้ง';
+ if(mode!=='end'){
+  spawn-=dt;
+  if(spawn<=0){spawn=3.2/sp;const b=Math.random()<.28;let l=Math.floor(Math.random()*3);if(!b&&l===lane&&Math.random()<.75)l=(l+1+Math.floor(Math.random()*2))%3;obs.push({l,d:8,b})}
+  off=(off+sp*dt)%.5;
+  if(jt>=0){jt+=dt;if(jt>.8){jt=-1;setMirror()}}
+  if(mode==='demo'&&!CAM.on){auto-=dt;if(auto<=0){auto=.3;const n=obs.filter(o=>!o.done&&o.d>1.3&&o.d<4.5).sort((a,b)=>a.d-b.d)[0];if(n){if(n.b){if(n.l===lane&&n.d<2.3)up()}else if(n.l!==lane)mv(n.l>lane?1:-1)}}}
+  const h=jt>=0?Math.sin(Math.PI*jt/.8):0;
+  obs.forEach(o=>{o.d-=sp*dt;if(!o.done&&o.d<=1.15){o.done=true;if(o.l===lane&&mode==='play'){
+   if(o.b){if(h<.3){hit++;flash('ชนแล้ว ไม่เป็นไร ลองต่อ');beep(130)}else{coins+=2;flash('ข้ามได้! +2');beep(760)}}
+   else{coins++;beep(620)}}}});
+  obs=obs.filter(o=>o.d>.8);
+ }
+ if(msgT>0)msgT-=dt;
+ draw();requestAnimationFrame(tick);
+}
+const px=(l,s)=>180+(l-1)*LW*s,py=s=>hy+(by-hy)*s;
+function draw(){
+ x.fillStyle='#241c36';x.fillRect(0,0,W,hy);
+ let g=x.createLinearGradient(0,hy,0,H);g.addColorStop(0,'#4a3a30');g.addColorStop(1,'#7a5c44');x.fillStyle=g;x.fillRect(0,hy,W,H-hy);
+ x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=1;
+ for(let i=-4;i<=12;i++){x.beginPath();x.moveTo(180,hy);x.lineTo(i*40,H);x.stroke()}
+ for(let l=0;l<3;l++){
+  x.save();x.shadowColor='#b44cff';x.shadowBlur=14;x.strokeStyle='#c069ff';x.lineWidth=3;
+  x.fillStyle='rgba(30,14,50,.55)';
+  const e=.34*LW;x.beginPath();x.moveTo(180,hy);x.lineTo(px(l,1.25)-e*1.25,py(1.25));x.lineTo(px(l,1.25)+e*1.25,py(1.25));x.closePath();x.fill();
+  [-1,1].forEach(k=>{x.beginPath();x.moveTo(180,hy);x.lineTo(px(l,1.25)+k*e*1.25,py(1.25));x.stroke()});
+  x.restore();
+  x.strokeStyle='rgba(255,110,220,.65)';x.lineWidth=2;
+  for(let k=0;k<15;k++){const d=.8+k*.5-off,s=1/d;if(s>1.25||d>8)continue;x.beginPath();x.lineTo(px(l,s)-e*s,py(s));x.lineTo(px(l,s)+e*s,py(s));x.stroke()}
+ }
+ [...obs].sort((a,b)=>b.d-a.d).forEach(o=>{
+  const s=1/o.d,y=py(s),cx=px(o.l,s);
+  if(o.b){const w=70*s,h=28*s;for(let i=0;i<6;i++){x.fillStyle=i%2?'#fff':'#e53935';x.fillRect(cx-w/2+i*w/6,y-h,w/6,h)}x.fillStyle='#777';x.fillRect(cx-w/2,y-h,3*s,h+10*s);x.fillRect(cx+w/2-3*s,y-h,3*s,h+10*s)}
+  else{const r=18*s;x.save();x.shadowColor='#ffc928';x.shadowBlur=10;x.fillStyle='#ffc928';x.beginPath();x.arc(cx,y-r,r,0,7);x.fill();x.restore();x.fillStyle='#e09b00';x.font=`${r*1.3}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('★',cx,y-r+1)}
+ });
+ const s=.91,cx=px(lane,s),j=jt>=0?Math.sin(Math.PI*jt/.8):0,y=py(s)-j*60;
+ x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(cx,py(s)+2,34,7,0,0,7);x.fill();
+ x.fillStyle='#ff9d00';x.fillRect(cx-31,y-84,62,12);
+ x.fillStyle='#e53935';x.beginPath();x.roundRect(cx-31,y-74,62,72,8);x.fill();
+ x.fillStyle='#4aa3ff';x.fillRect(cx-22,y-66,44,26);
+ x.fillStyle='#ffe28a';x.beginPath();x.arc(cx-18,y-16,5,0,7);x.arc(cx+18,y-16,5,0,7);x.fill();
+ x.textAlign='center';x.textBaseline='alphabetic';
+ if(mode==='demo'){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(60,12,240,34);x.fillStyle='#fff';x.font='bold 17px sans-serif';x.fillText(CAM.on?'ลองขยับมือหน้ากล้อง':'ตัวอย่าง: เล่นอัตโนมัติ',180,35)}
+ if(msgT>0){x.fillStyle='#fff';x.font='bold 22px sans-serif';x.strokeStyle='#000';x.lineWidth=4;x.strokeText(msg,180,70);x.fillText(msg,180,70)}
+}
+const CAM={on:false,base:null,acc:null,n:0,calEnd:0,t:0,cand:-1,cc:0,upc:0,upd:false,tip:null,st:null};
+const vid=$('#vid'),cm=$('#cm'),cx2=cm.getContext('2d'),sf=document.createElement('canvas'),sx=sf.getContext('2d'),sm=document.createElement('canvas'),smx=sm.getContext('2d',{willReadFrequently:true});
+sf.width=320;sf.height=240;sm.width=64;sm.height=48;
+const cs=t=>{$('#cs').textContent=t};
+function goLane(n){if(mode==='end'||n===lane)return;lane=n;if(mode==='play')reps++;setMirror()}
+async function camOn(){
+ try{CAM.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});
+  vid.srcObject=CAM.st;await vid.play();CAM.on=true;CAM.base=null;
+  $('.mir').classList.add('cam');$('#cb').textContent='⏹ ปิดกล้อง';$('#cal').disabled=false;
+  cs('เปิดกล้องแล้ว: วางมือข้างปกติไว้พักนอกภาพ แล้วกดปรับเทียบ');
+ }catch(e){cs('เปิดกล้องไม่ได้ ตรวจสิทธิ์กล้องของเบราว์เซอร์ หรือเปิดหน้านี้ในแท็บใหม่ ระหว่างนี้เล่นด้วยปุ่มได้ตามปกติ')}
+}
+function camOff(){CAM.st&&CAM.st.getTracks().forEach(t=>t.stop());CAM.on=false;CAM.base=null;$('.mir').classList.remove('cam');$('#cb').textContent='📷 เปิดกล้อง';$('#cal').disabled=true;cs('ปิดกล้องแล้ว')}
+$('#cb').onclick=()=>CAM.on?camOff():camOn();
+$('#cal').onclick=()=>{CAM.base=null;CAM.acc=null;CAM.n=0;CAM.calEnd=performance.now()+3000;cs('นั่งนิ่งไว้ 3 วินาที โดยยังไม่ยกมือเข้ามาในภาพ…')};
+function camStep(ts){
+ if(!CAM.on||ts-CAM.t<50||vid.readyState<2)return;CAM.t=ts;
+ const w=320,h=240,aL=S.aff==='L',x0=aL?w/2:0,hw=w/2,hx0=aL?32:0,N=3072;
+ sx.save();sx.translate(w,0);sx.scale(-1,1);sx.drawImage(vid,0,0,w,h);sx.restore();
+ cx2.drawImage(sf,0,0);
+ cx2.save();cx2.beginPath();cx2.rect(aL?0:w/2,0,w/2,h);cx2.clip();cx2.translate(w,0);cx2.scale(-1,1);cx2.drawImage(sf,0,0);cx2.restore();
+ smx.drawImage(sf,0,0,64,48);const d=smx.getImageData(0,0,64,48).data,g=new Float32Array(N);
+ for(let i=0;i<N;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
+ if(!CAM.base){
+  if(CAM.calEnd&&performance.now()>=CAM.calEnd){CAM.acc=CAM.acc||new Float32Array(N);for(let i=0;i<N;i++)CAM.acc[i]+=g[i];
+   if(++CAM.n>=6){CAM.base=CAM.acc.map(v=>v/6);CAM.acc=null;CAM.n=0;CAM.calEnd=0;cs('พร้อมแล้ว: เลื่อนมือซ้าย/กลาง/ขวาในครึ่งภาพข้างปกติ และยกมือเหนือเส้นเหลืองเพื่อยก')}}
+ }else{
+  let cnt=0,minY=99;const rows=new Uint8Array(48),mk=new Uint8Array(N);
+  for(let y=0;y<48;y++)for(let xx=hx0;xx<hx0+32;xx++){const i=y*64+xx;if(Math.abs(g[i]-CAM.base[i])>30){mk[i]=1;cnt++;rows[y]++}else CAM.base[i]+=(g[i]-CAM.base[i])*.02}
+  for(let y=0;y<48;y++)if(rows[y]>=2){minY=y;break}
+  if(cnt<30||minY===99){CAM.tip=null;CAM.cc=CAM.upc=0;CAM.upd=false}
+  else{let sum=0,sn=0;for(let y=minY;y<Math.min(48,minY+10);y++)for(let xx=hx0;xx<hx0+32;xx++)if(mk[y*64+xx]){sum+=xx;sn++}
+   const tx=sum/sn,u=(tx-hx0)/32,ln=u<.33?0:u>.67?2:1;CAM.tip=[tx,minY];
+   if(ln===CAM.cand){if(++CAM.cc>=3)goLane(ln)}else{CAM.cand=ln;CAM.cc=1}
+   if(minY<14){if(++CAM.upc>=2&&!CAM.upd){CAM.upd=true;up()}}else{CAM.upc=0;if(minY>22)CAM.upd=false}}
+  cx2.fillStyle='rgba(124,58,237,.28)';cx2.fillRect(x0+hw*lane/3,0,hw/3,h);
+ }
+ cx2.save();cx2.setLineDash([6,6]);cx2.lineWidth=1.5;cx2.strokeStyle='rgba(255,255,255,.6)';
+ for(let k=1;k<3;k++){cx2.beginPath();cx2.moveTo(x0+hw*k/3,0);cx2.lineTo(x0+hw*k/3,h);cx2.stroke()}
+ cx2.strokeStyle='#ffc928';cx2.beginPath();cx2.moveTo(x0,h*.3);cx2.lineTo(x0+hw,h*.3);cx2.stroke();cx2.restore();
+ if(CAM.tip){cx2.fillStyle='#ffc928';cx2.beginPath();cx2.arc(CAM.tip[0]*5,CAM.tip[1]*5,8,0,7);cx2.fill()}
+}
+setMirror();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
